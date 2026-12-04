@@ -1,0 +1,128 @@
+{templateType App\Presentation\Backend\Gallery\Component\GalleryTemplate}
+{varType App\Presentation\Backend\Gallery\Component\GalleryControl $control}
+{embed '../../../Accessory/Widget/@dialog-modal.latte', id: $modalId, theme: 'danger', confirm: true}
+	{block title}{='Confirm delete'|translate}{/block}
+	{block body}
+		{snippet content}
+			<p n:if="$deleteName">
+				{='Are you sure you want to delete the image?'|translate}
+				<strong class="d-block text-body">{$deleteName}</strong>
+			</p>
+		{/snippet}
+	{/block}
+	{block footer}
+		{snippet modal}
+			{embed '../../../Accessory/Widget/@form.latte', name: 'delete', class: 'ajax', grid: false}
+				{import '../../../Accessory/Widget/@dialog-dismiss.latte'}
+				{block form}
+					{include dismiss-button, type: 'modal', label: 'Cancel'}
+					{include submit, name: 'confirm', class: 'btn btn-danger'}
+				{/block}
+			{/embed}
+		{/snippet}
+	{/block}
+{/embed}
+
+<header class="mb-4 pb-2 border-bottom d-flex flex-wrap justify-content-between align-items-end gap-3">
+	<div>
+		<h1 class="h5 mb-1">{='Gallery'|translate}</h1>
+		<p class="small text-body-secondary mb-0">{='Upload images and copy them into the texts.'|translate}</p>
+	</div>
+	{* what the copy button of an image copies; the browser remembers the choice (assets/naja/gallery.js) *}
+	<div class="d-flex align-items-center gap-2">
+		<span class="small text-body-secondary">{='Copy as'|translate}</span>
+		<span class="btn-group btn-group-sm gallery-copy-mode" role="group" aria-label="{='Copy as'|translate}">
+			<input
+				type="radio"
+				class="btn-check"
+				name="gallery-copy-mode"
+				id="{$control->getUniqueId()}-texy"
+				value="texy"
+				autocomplete="off"
+				checked
+			>
+			<label class="btn btn-outline-secondary" for="{$control->getUniqueId()}-texy">Texy</label>
+			<input
+				type="radio"
+				class="btn-check"
+				name="gallery-copy-mode"
+				id="{$control->getUniqueId()}-path"
+				value="path"
+				autocomplete="off"
+			>
+			<label class="btn btn-outline-secondary" for="{$control->getUniqueId()}-path">{='Path'|translate}</label>
+		</span>
+	</div>
+</header>
+
+{* The upload dropzone covers the file input and submits on selection; the form also checks the upload privilege. *}
+{if $control->isAllowed('upload')}
+	{snippet upload}
+		{embed '../../../Accessory/Widget/@form.latte', name: 'upload', class: 'ajax mb-4', najaHistory: 'off'}
+			{block form}
+				<div class="col-12 form-error">
+					<label class="dropzone">
+						{input images, class: 'dropzone-input', accept: 'image/jpeg,image/png,image/gif,image/webp', data-dropzone-submit: true}
+						<i class="bi bi-cloud-arrow-up dropzone-icon" aria-hidden="true"></i>
+						<span class="dropzone-title">{='Drop images here or'|translate} <span class="dropzone-link">{='choose them'|translate}</span></span>
+						<span class="dropzone-hint">{='JPEG, PNG, GIF or WebP, at most 8 MB each.'|translate}</span>
+						<span class="dropzone-files" data-dropzone-files></span>
+					</label>
+				</div>
+			{/block}
+		{/embed}
+	{/snippet}
+{/if}
+
+{* Gallery tiles reveal actions on hover or focus. Copy uses the selected path or Texy format; previews share a lightbox group with translated labels. *}
+{snippet images}
+	<div
+		n:if="$images"
+		class="row row-cols-2 row-cols-sm-3 row-cols-lg-4 row-cols-xl-6 g-3"
+		data-lightbox-dialog="{='Image preview'|translate}"
+		data-lightbox-close="{='Close'|translate}"
+		data-lightbox-previous="{='Previous'|translate}"
+		data-lightbox-next="{='Next'|translate}"
+	>
+		<div n:foreach="$images as $name" class="col">
+			<figure class="gallery-item">
+				<img src="{$path}/{$name}" alt="{$name}" loading="lazy">
+				<figcaption class="gallery-caption" title="{$name}">
+					<span class="gallery-name">{pathinfo($name, \PATHINFO_FILENAME)}</span><span class="gallery-ext">{pathinfo($name, \PATHINFO_EXTENSION)}</span>
+				</figcaption>
+				<div class="gallery-actions">
+					<a
+						href="{$path}/{$name}"
+						class="btn btn-light btn-sm btn-icon"
+						aria-label="{='Preview'|translate}"
+						data-lightbox="gallery"
+						data-caption="{$name}"
+						data-tooltip
+					>
+						<i class="bi bi-zoom-in" aria-hidden="true"></i>
+					</a>
+					<button
+						type="button"
+						class="btn btn-light btn-sm btn-icon"
+						aria-label="{='Copy for the content'|translate}"
+						data-gallery-copy="{$path}/{$name}"
+						data-tooltip
+					>
+						<i class="bi bi-copy" aria-hidden="true"></i>
+					</button>
+					<a
+						n:if="$control->isAllowed('delete')"
+						n:href="delete!, name: $name"
+						class="btn btn-danger btn-sm btn-icon ajax"
+						aria-label="{='Delete'|translate}"
+						data-naja-history="off"
+						data-tooltip
+					>
+						<i class="bi bi-trash" aria-hidden="true"></i>
+					</a>
+				</div>
+			</figure>
+		</div>
+	</div>
+	<p n:if="!$images" class="text-body-secondary mb-0">{='The gallery has no images yet.'|translate}</p>
+{/snippet}

@@ -7,7 +7,7 @@ Texy markup. The workspace rules are in `../AGENTS.md`; dependencies are in `com
 ## Layout
 - `resources/app/Model/Gallery/GalleryImages.php`: the images on disk.
 - `resources/app/Presentation/Backend/Gallery`: `GalleryPresenter`, `Component/GalleryControl`, `conf.neon`,
-  `7.menu.neon`, `acl.neon`, `Translate/cs.neon`.
+  `GalleryMenu` (the `MenuProvider` of drago-ui, item `gallery`, section `content`, order 70), `acl.neon`, `Translate/cs.neon`.
 - `resources/assets/naja/gallery.js` + `gallery.scss`: `GalleryCopy` and the button styles, copied to `assets/naja/`.
 - `tests/`: Nette Tester without a database.
 

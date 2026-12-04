@@ -63,8 +63,8 @@ The browser copies to the clipboard only over HTTPS and on localhost; elsewhere 
 {link :Backend:Gallery:}
 ```
 
-The menu item comes from `Backend/Gallery/7.menu.neon` with
-[Backend UI](https://github.com/drago-ex/project-backend-ui).
+The menu item comes from `Backend/Gallery/GalleryMenu.php` (a `MenuProvider`) of
+[Drago UI](https://github.com/drago-ex/drago-ui).
 
 Images are saved in `www/upload/gallery/`. An upload is resized to fit 1920 × 1920 px and gets a readable name
 made from the original one (`Můj obrázek.JPG` → `muj-obrazek.jpg`), numbered when the name is taken. Up to 20

@@ -5,10 +5,9 @@ namespace App\Presentation\Backend\Gallery\Component;
 use App\Model\Gallery\GalleryImages;
 use Drago\Application\UI\Alert;
 use Drago\Application\UI\ExtraControl;
-use Drago\Component\Component;
-use Drago\Component\ModalHandle;
 use Drago\Permission\Access;
 use Drago\Permission\AccessCheck;
+use Drago\UI\Dialog;
 use Nette\Application\Attributes\Requires;
 use Nette\Application\UI\Form;
 use Nette\Http\FileUpload;
@@ -23,9 +22,9 @@ use Tracy\ILogger;
  * Privileges (resource Backend:Gallery): "upload" (the upload form) and "delete".
  * @property-read GalleryTemplate $template
  */
-class GalleryControl extends ExtraControl implements ModalHandle
+class GalleryControl extends ExtraControl
 {
-	use Component;
+	use Dialog;
 	use AccessCheck;
 
 	/** Largest uploaded image (8 MB); it is made smaller by GalleryImages. */
@@ -49,11 +48,11 @@ class GalleryControl extends ExtraControl implements ModalHandle
 	{
 		$template = $this->template;
 		$template->setTranslator($this->translator);
-		$template->modalId = $this->getUniqueIdComponent(self::Modal);
+		$template->modalId = $this->getDialogId(self::Modal);
 		$template->path = $this->getPresenter()->getHttpRequest()->getUrl()->getBasePath() . GalleryImages::Path;
 		$template->images = $this->galleryImages->getNames();
 		$template->deleteName = $this->deleteName;
-		$template->setFile(__DIR__ . '/Gallery.latte');
+		$template->setFile(__DIR__ . '/gallery.latte');
 		$template->render();
 	}
 
@@ -63,7 +62,7 @@ class GalleryControl extends ExtraControl implements ModalHandle
 	#[Requires(ajax: true)]
 	public function handleOpenModal(): void
 	{
-		$this->modalComponent(self::Modal);
+		$this->openModal(self::Modal);
 		$this->redrawControl('content');
 	}
 
@@ -161,7 +160,7 @@ class GalleryControl extends ExtraControl implements ModalHandle
 		}
 
 		$this->addRedraw($this->snippetMessage);
-		$this->closeComponent();
+		$this->closeDialogs();
 	}
 
 
@@ -169,6 +168,6 @@ class GalleryControl extends ExtraControl implements ModalHandle
 	{
 		$this->addFlashMessage('The image could not be deleted.', Alert::Warning);
 		$this->addRedraw($this->snippetMessage);
-		$this->closeComponent();
+		$this->closeDialogs();
 	}
 }

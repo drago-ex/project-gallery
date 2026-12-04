@@ -11,13 +11,12 @@
 		"nette/di": "^3.2",
 		"nette/http": "^3.3",
 		"nette/utils": "^4.0",
-		"drago-ex/application": "^5.0",
-		"drago-ex/component": "^4.0",
-		"drago-ex/form": "^4.0",
+		"drago-ex/application": "^6.0",
+		"drago-ex/form": "^5.0",
 		"drago-ex/project-auth": "^1.0 || ^2.0",
 		"drago-ex/project-backend": "^1.0",
-		"drago-ex/project-backend-ui": "^1.0",
-		"drago-ex/translator": "^4.0.1",
+		"drago-ex/drago-ui": "^1.0",
+		"drago-ex/translator": "^5.0",
 		"drago-ex/permission": "^2.0"
 	},
 	"suggest": {
