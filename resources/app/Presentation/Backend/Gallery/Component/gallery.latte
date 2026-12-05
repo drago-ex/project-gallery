@@ -55,8 +55,8 @@
 	</div>
 </header>
 
-{* The upload dropzone covers the file input and submits on selection; the form also checks the upload privilege. *}
-{if $control->isAllowed('upload')}
+{* The upload dropzone covers the file input and submits on selection; the form also checks the privilege add. *}
+{if $control->isAllowed('add')}
 	{snippet upload}
 		{embed '../../../Accessory/Widget/@form.latte', name: 'upload', class: 'ajax mb-4', najaHistory: 'off'}
 			{block form}

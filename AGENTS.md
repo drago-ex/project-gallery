@@ -38,9 +38,10 @@ Texy markup. The workspace rules are in `../AGENTS.md`; dependencies are in `com
 - Flash messages have gallery-specific texts so they do not clash with the keys of other packages.
 
 ## Permissions
-`GalleryControl` uses `AccessCheck`. Privileges of `Backend:Gallery`: `default`; `upload` (the `upload` form,
-snippet `upload` rendered only with `isAllowed('upload')`); `delete` (`handleDelete` and the `delete` form).
-`openModal` needs only the page (`#[Access]`). project-permission reads the privileges
+`GalleryControl` uses `AccessCheck` and the attributes of drago-ex/permission. Privileges of `Backend:Gallery`:
+`view` (the page); `add` (uploading: the `upload` form `#[Add]`, snippet `upload` rendered only with
+`isAllowed('add')`); `delete` (`#[Delete]`, `handleDelete` and the `delete` form). `openModal` needs only the page
+(`#[View]`). project-permission reads the privileges
 from the code.
 
 ## Commands

@@ -73,8 +73,8 @@ images of at most 8 MB can be uploaded at once. Add `/www/upload/` to `.gitignor
 ## Permissions
 
 The rules are in `Backend/Gallery/acl.neon` (resource `Backend:Gallery`, the administrator only). The privileges
-are `default` (the page with previews), `upload` and `delete`; the upload form and the delete buttons are shown
+are `view` (the page with previews), `add` (uploading images) and `delete`; the upload form and the delete buttons are shown
 only to those who may use them. [Project Permission](https://github.com/drago-ex/project-permission) gives them to
-other roles, e.g. a role that only views and copies images with `default`.
+other roles, e.g. a role that only views and copies images with `view`.
 
 The same file describes the privileges (`permissionLabels`) for the permissions page of [Project Permission](https://github.com/drago-ex/project-permission).

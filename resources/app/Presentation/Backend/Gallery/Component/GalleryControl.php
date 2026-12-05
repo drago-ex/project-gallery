@@ -5,8 +5,10 @@ namespace App\Presentation\Backend\Gallery\Component;
 use App\Model\Gallery\GalleryImages;
 use Drago\Application\UI\Alert;
 use Drago\Application\UI\ExtraControl;
-use Drago\Permission\Access;
 use Drago\Permission\AccessCheck;
+use Drago\Permission\Add;
+use Drago\Permission\Delete;
+use Drago\Permission\View;
 use Drago\UI\Dialog;
 use Nette\Application\Attributes\Requires;
 use Nette\Application\UI\Form;
@@ -19,7 +21,7 @@ use Tracy\ILogger;
  * Images of the gallery: upload, a full-size preview in the lightbox (a script, no signal), deleting after
  * a confirmation in the modal
  * and copying the Texy markup of an image (assets/naja/gallery.js) for the content of articles and pages.
- * Privileges (resource Backend:Gallery): "upload" (the upload form) and "delete".
+ * Privileges (resource Backend:Gallery): "view", "add" (the upload form) and "delete".
  * @property-read GalleryTemplate $template
  */
 class GalleryControl extends ExtraControl
@@ -58,7 +60,7 @@ class GalleryControl extends ExtraControl
 
 
 	/** Only opens the dialog, the page is enough; its form is checked. */
-	#[Access]
+	#[View]
 	#[Requires(ajax: true)]
 	public function handleOpenModal(): void
 	{
@@ -68,6 +70,7 @@ class GalleryControl extends ExtraControl
 
 
 	/** Opens the confirmation dialog; its form posts the name to delete(). */
+	#[Delete]
 	#[Requires(ajax: true)]
 	public function handleDelete(string $name): void
 	{
@@ -81,6 +84,7 @@ class GalleryControl extends ExtraControl
 	}
 
 
+	#[Add]
 	protected function createComponentUpload(): Form
 	{
 		$form = $this->factory->create();
@@ -103,6 +107,7 @@ class GalleryControl extends ExtraControl
 	}
 
 
+	#[Delete]
 	protected function createComponentDelete(): Form
 	{
 		$form = $this->factory->create();

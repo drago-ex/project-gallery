@@ -17,7 +17,7 @@
 		"drago-ex/project-backend": "^1.0",
 		"drago-ex/drago-ui": "^1.0",
 		"drago-ex/translator": "^5.0",
-		"drago-ex/permission": "^2.0"
+		"drago-ex/permission": "^3.0"
 	},
 	"suggest": {
 		"drago-ex/project-permission": "Administration of custom roles and their privileges."
