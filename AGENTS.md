@@ -39,7 +39,7 @@ Texy markup. The workspace rules are in `../AGENTS.md`; dependencies are in `com
 
 ## Permissions
 `GalleryControl` uses `AccessCheck` and the attributes of drago-ex/permission. Privileges of `Backend:Gallery`:
-`view` (the page); `add` (uploading: the `upload` form `#[Add]`, snippet `upload` rendered only with
+`default` (the page); `add` (uploading: the `upload` form `#[Add]`, snippet `upload` rendered only with
 `isAllowed('add')`); `delete` (`#[Delete]`, `handleDelete` and the `delete` form). `openModal` needs only the page
 (`#[View]`). project-permission reads the privileges
 from the code.

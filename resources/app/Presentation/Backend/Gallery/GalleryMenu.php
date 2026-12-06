@@ -11,6 +11,6 @@ final class GalleryMenu implements MenuProvider
 {
 	public function getItems(): array
 	{
-		return [new MenuItem('gallery', 'Gallery', 'Backend:Gallery:default', 'bi-images', section: 'content', order: 70)];
+		return [new MenuItem('gallery', 'Gallery', 'Backend:Gallery:default', 'bi-images', order: 70)];
 	}
 }

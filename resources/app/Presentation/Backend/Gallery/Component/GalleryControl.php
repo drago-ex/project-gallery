@@ -21,7 +21,7 @@ use Tracy\ILogger;
  * Images of the gallery: upload, a full-size preview in the lightbox (a script, no signal), deleting after
  * a confirmation in the modal
  * and copying the Texy markup of an image (assets/naja/gallery.js) for the content of articles and pages.
- * Privileges (resource Backend:Gallery): "view", "add" (the upload form) and "delete".
+ * Privileges (resource Backend:Gallery): "default" (the page), "add" (the upload form) and "delete".
  * @property-read GalleryTemplate $template
  */
 class GalleryControl extends ExtraControl
