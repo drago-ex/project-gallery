@@ -4,6 +4,7 @@ namespace App\Model\Gallery;
 
 use Nette\Forms\Control;
 use Nette\Http\FileUpload;
+use Nette\IOException;
 use Nette\Utils\FileSystem;
 use Nette\Utils\Finder;
 use Nette\Utils\Image;
@@ -67,6 +68,7 @@ readonly class GalleryImages
 	/**
 	 * Saves an uploaded image and returns its file name.
 	 * @throws ImageException
+	 * @throws IOException
 	 */
 	public function save(FileUpload $upload): string
 	{
@@ -85,6 +87,7 @@ readonly class GalleryImages
 	/**
 	 * Deletes an image of the gallery; false when there is no such image, so a name with a path or of another
 	 * file can never delete anything outside the gallery.
+	 * @throws IOException
 	 */
 	public function delete(string $name): bool
 	{
